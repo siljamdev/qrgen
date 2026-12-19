@@ -248,6 +248,7 @@ int parseCLI(int argc, char *argv[], char **text){
 				fprintf(stderr, "ASCII flag already specified");
 				return 2;
 			}
+			doub = true;
 			ascii = true;
 		}else if(!strcmp(argv[i], "-i") || !strcmp(argv[i], "--invert")){
 			if(inverted){
@@ -255,6 +256,12 @@ int parseCLI(int argc, char *argv[], char **text){
 				return 2;
 			}
 			inverted = true;
+		}else if(!strcmp(argv[i], "-d") || !strcmp(argv[i], "--double")){
+			if(doub){
+				fprintf(stderr, "Double flag already specified or implied");
+				return 2;
+			}
+			doub = true;
 		}else if(!strcmp(argv[i], "-u") || !strcmp(argv[i], "--uppercasing")){
 			if(uppercasing){
 				fprintf(stderr, "Uppercasing flag already specified");
@@ -313,7 +320,10 @@ int main(int argc, char *argv[]){
 		}
 	}
 	
-	printf("Using mode: %d\n", mode);
+	#ifdef DEBUG
+		printf("Text gotten: '%s'\n", text);
+		printf("Using mode: %d\n", mode);
+	#endif
 	
 	int8_t version = determineVersion(mode, textLen);
 	
@@ -421,15 +431,15 @@ int main(int argc, char *argv[]){
 		blockNum++;
 	}
 	
-	int16_t size = getPixelSize(version);
+	uint16_t size = getPixelSize(version);
 	
 	Pixel images[ARRAY_LENGTH(mask_info)][size][size];
 	int16_t penalties[ARRAY_LENGTH(mask_info)] = {};
 	int minPenaltyIndex = 0;
 	
-	for(int k = 0; k < ARRAY_LENGTH(mask_info); k++){
-		for(int i = 0; i < size; i++)
-			for(int j = 0; j < size; j++)
+	for(size_t k = 0; k < ARRAY_LENGTH(mask_info); k++){
+		for(uint16_t i = 0; i < size; i++)
+			for(uint16_t j = 0; j < size; j++)
 				images[k][i][j] = PIXEL_EMPTY;
 		
 		generateImage(version, size, images[k], out, k);

@@ -16,8 +16,9 @@ Usage: `qrgen [flags] <text>`
 Flags:  
 |Flag|Description|
 |---|---|
-|`-a`, `--ascii`|Print the QR code with @ ASCII symbols|
+|`-a`, `--ascii`|Print the QR code with @ ASCII symbols. Implies -d|
 |`-i`, `--invert`|Invert black and white|
+|`-d`, `--double`|Double the charachters per qr pixel|
 |`-u`, `--uppercasing`|Enable automatic uppercasing for smaller qr|
 |`-h`, `--help`|Show help menu|
 

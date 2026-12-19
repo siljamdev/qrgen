@@ -175,7 +175,7 @@ void generateImage(int8_t version, int16_t size, Pixel pixels[size][size], const
 		if(dirIsUp){
 			while(row >= 0){
 				if(pixels[row][col] == PIXEL_EMPTY){
-					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ (data[i] & (1 << j)) >> j == 1) ? PIXEL_BLACK : PIXEL_WHITE;
+					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ ((data[i] & (1 << j)) != 0)) ? PIXEL_BLACK : PIXEL_WHITE;
 					j--;
 					if(j < 0){ //Reset j
 						j = 7;
@@ -186,7 +186,7 @@ void generateImage(int8_t version, int16_t size, Pixel pixels[size][size], const
 				col--;
 				
 				if(pixels[row][col] == PIXEL_EMPTY){
-					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ (data[i] & (1 << j)) >> j == 1) ? PIXEL_BLACK : PIXEL_WHITE;
+					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ ((data[i] & (1 << j)) != 0)) ? PIXEL_BLACK : PIXEL_WHITE;
 					j--;
 					if(j < 0){ //Reset j
 						j = 7;
@@ -206,7 +206,7 @@ void generateImage(int8_t version, int16_t size, Pixel pixels[size][size], const
 		}else{
 			while(row < size){
 				if(pixels[row][col] == PIXEL_EMPTY){
-					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ (data[i] & (1 << j)) >> j == 1) ? PIXEL_BLACK : PIXEL_WHITE;
+					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ ((data[i] & (1 << j)) != 0)) ? PIXEL_BLACK : PIXEL_WHITE;
 					j--;
 					if(j < 0){ //Reset j
 						j = 7;
@@ -217,7 +217,7 @@ void generateImage(int8_t version, int16_t size, Pixel pixels[size][size], const
 				col--;
 				
 				if(pixels[row][col] == PIXEL_EMPTY){
-					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ (data[i] & (1 << j)) >> j == 1) ? PIXEL_BLACK : PIXEL_WHITE;
+					pixels[row][col] = (isMaskApplicable(row, col, maskNumber) ^ ((data[i] & (1 << j)) != 0)) ? PIXEL_BLACK : PIXEL_WHITE;
 					j--;
 					if(j < 0){ //Reset j
 						j = 7;

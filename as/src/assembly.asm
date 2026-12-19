@@ -17,6 +17,10 @@ global upper
 global determineMode
 global writeModeIndicator
 global alphanumericValue
+global getChar
+
+extern p00, p10, p01, p11
+extern inverted
 
 upper:	
 	xor		r9, r9 ;i
@@ -167,4 +171,39 @@ alphanumericValue:
 	ret
 .upper:
 	lea		eax , [ecx - 'A' + 10]
+	ret
+
+getChar:	; white = 1; black = 2. but we substract and put up higher so. 00 is white white. 10 is black white
+	sub		ecx , 1
+	shl		ecx , 1		;up<<
+	sub		edx , 1
+	add		ecx , edx
+	mov		al , [inverted]
+	cmp		al , 0
+	je		.notinv
+	xor		ecx , 0b11	; flip lower 2 bits (the ones we are using)
+	
+.notinv:
+	lea		rax , [.jumpTable]
+	movsxd	rcx, dword [rax + rcx*4]	; load offset from table
+	add		rax , rcx
+	jmp		rax
+	
+.jumpTable:		;holds 4 B signed offsets
+	dd .ww - .jumpTable
+	dd .wb - .jumpTable
+	dd .bw - .jumpTable
+	dd .bb - .jumpTable
+	
+.ww:
+	lea		rax , [p00]
+	ret
+.wb:
+	lea		rax , [p01]
+	ret
+.bw:
+	lea		rax , [p10]
+	ret
+.bb:
+	lea		rax , [p11]
 	ret

@@ -6,6 +6,8 @@ extern void writeModeIndicator(Mode mode, uint8_t *data);
 
 extern uint8_t alphanumericValue(unsigned char c);
 
-extern int16_t getPixelSize(int8_t version);
+extern uint16_t getPixelSize(int8_t version);
 
 extern bool isMaskApplicable(int16_t row, int16_t column, uint8_t maskNumber);
+
+extern const char *getChar(Pixel up, Pixel down);

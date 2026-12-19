@@ -10,7 +10,7 @@ LDLIBS =
 # Utility functions
 rmdir = cmd /c if exist "$(subst /,\,$(1))" rmdir /s /q "$(subst /,\,$(1))"
 mkdir = cmd /c if not exist "$(subst /,\,$(1))" mkdir "$(subst /,\,$(1))"
-run = cmd /c "$(subst /,\,$(1))" & echo Exit code: %ERRORLEVEL% & exit /b 0
+run = cmd /c "$(subst /,\,$(1)) $(2) & echo Exit code: %ERRORLEVEL% & exit /b 0"
 
 # Directories
 SRC_DIR = src
@@ -53,12 +53,12 @@ debug: CPPFLAGS += -DDEBUG
 debug: CFLAGS += -O0 -g
 debug: ASFLAGS += -g
 debug: $(PROGRAM)
-	$(call run,$(PROGRAM) $(ARGS))
+	$(call run,$(PROGRAM),$(ARGS))
 
 run: build
-	$(call run,$(PROGRAM) $(ARGS))
+	$(call run,$(PROGRAM),$(ARGS))
 
-publish: CPPFLAGS += -DNDEBUG -DRELEASE
+publish: CPPFLAGS += -DNDEBUG -DRELEASE -DVERSION=\"$(VERSION)\"
 publish: CFLAGS += -O3 -ffunction-sections -fdata-sections
 publish: LDFLAGS += -Wl,--gc-sections -s
 publish: $(PROGRAM_RELEASE)
